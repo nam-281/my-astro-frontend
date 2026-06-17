@@ -1,0 +1,40 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+
+const { hero } = Astro.props;
+const imageUrl = getMediaUrl(hero?.image);
+---
+
+<section class="px-grid-margin-mobile md:px-grid-margin-desktop mb-section-gap-lg pt-24">
+  <div class="max-w-site mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-end">
+      <div class="md:col-span-7 mb-stack-lg md:mb-0">
+        <span class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-stack-md block letter-spacing-wide">
+          {hero?.eyebrow || ''}
+        </span>
+
+        <h1 class="font-display-xl text-display-xl-mobile md:text-display-xl text-tertiary mb-stack-lg">
+          {hero?.title || ''}
+          {hero?.highlightText && <br />}
+          {hero?.highlightText && <span class="italic font-display-xl">{hero.highlightText}</span>}
+        </h1>
+
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl leading-relaxed">
+          {hero?.description || ''}
+        </p>
+      </div>
+
+      <div class="md:col-span-5 aspect-[4/5] overflow-hidden image-container">
+        {
+          imageUrl && (
+            <img
+              class="w-full h-full object-cover image-reveal"
+              src={imageUrl}
+              alt={hero?.imageAlt || hero?.title || 'Story hero image'}
+            />
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

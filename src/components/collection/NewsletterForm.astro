@@ -1,0 +1,89 @@
+---
+const { newsletter } = Astro.props;
+---
+
+<section class="mt-section-gap-lg px-grid-margin-mobile md:px-grid-margin-desktop max-w-site mx-auto mb-section-gap-lg text-center">
+  <div class="max-w-2xl mx-auto border-t border-taupe/20 pt-24">
+    <h2 class="font-display-xl text-headline-lg mb-6">
+      {newsletter?.title || 'Invitations to the Showroom'}
+    </h2>
+
+    <p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+      {newsletter?.description || ''}
+    </p>
+
+    <form id="newsletter-form" class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+      <div class="flex-1 relative">
+        <label class="absolute -top-6 left-0 font-label-caps text-label-caps uppercase text-on-surface-variant">
+          Your Email
+        </label>
+        <input
+          id="newsletter-email"
+          class="w-full bg-transparent border-0 border-b border-charcoal py-3 focus:ring-0 focus:border-taupe transition-colors font-body-md"
+          placeholder={newsletter?.placeholder || 'email@address.com'}
+          type="email"
+          required
+        />
+      </div>
+
+      <button
+        id="newsletter-submit"
+        class="bg-charcoal text-ivory px-10 py-3 font-label-caps text-label-caps tracking-widest uppercase hover:bg-taupe transition-colors duration-500"
+        type="submit"
+      >
+        {newsletter?.buttonLabel || 'Subscribe'}
+      </button>
+    </form>
+
+    <p id="newsletter-message" class="mt-4 text-sm"></p>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('newsletter-form');
+  const emailInput = document.getElementById('newsletter-email');
+  const submitBtn = document.getElementById('newsletter-submit');
+  const message = document.getElementById('newsletter-message');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = emailInput?.value?.trim();
+    if (!email) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    message.textContent = '';
+
+    try {
+      const response = await fetch('http://localhost:1337/api/showroom-subscriptions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          data: {
+            email,
+            source: 'collection-newsletter',
+          },
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result?.error?.message || 'Subscription failed');
+      }
+
+      message.textContent = 'Thank you. Your email has been submitted successfully.';
+      message.className = 'mt-4 text-sm text-green-700';
+      form.reset();
+    } catch (error) {
+      message.textContent = error.message || 'Something went wrong.';
+      message.className = 'mt-4 text-sm text-red-600';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Subscribe';
+    }
+  });
+</script>

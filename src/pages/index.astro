@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/common/Navbar.astro';
+import Footer from '../components/common/Footer.astro';
+
+import HeroSection from '../components/homepage/HeroSection.astro';
+import BrandStory from '../components/homepage/BrandStory.astro';
+import FeaturedCurations from '../components/homepage/FeaturedCurations.astro';
+import Testimonial from '../components/homepage/Testimonial.astro';
+import InspirationGallery from '../components/homepage/InspirationGallery.astro';
+import CTASection from '../components/homepage/CTASection.astro';
+
+import { getHomepage } from '../lib/strapi.js';
+
+const homepageResponse = await getHomepage();
+const homepage = homepageResponse?.data;
+---
+
+<BaseLayout
+  title={homepage?.seo?.metaTitle || 'BlissHaven Interiors | The Art of Living'}
+  description={homepage?.seo?.metaDescription || 'BlissHaven Interiors'}
+>
+  <Navbar active="" />
+
+  <main>
+    <HeroSection hero={homepage?.hero} />
+
+    {homepage?.brandStory && <BrandStory brandStory={homepage.brandStory} />}
+
+    <FeaturedCurations
+      title={homepage?.featuredCurationsTitle}
+      label={homepage?.featuredCurationsLabel}
+      items={homepage?.featuredCurations || []}
+    />
+
+    {homepage?.testimonial && <Testimonial testimonial={homepage.testimonial} />}
+
+    <InspirationGallery
+      title={homepage?.inspirationGalleryTitle}
+      images={homepage?.inspirationImages || []}
+    />
+
+    <CTASection
+      ctaTitle={homepage?.ctaTitle}
+      ctaDescription={homepage?.ctaDescription}
+      ctaSection={homepage?.ctaSection}
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>

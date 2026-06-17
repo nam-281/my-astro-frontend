@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/common/Navbar.astro';
+import Footer from '../components/common/Footer.astro';
+
+import StoryHero from '../components/our-story/StoryHero.astro';
+import MaterialitySection from '../components/our-story/MaterialitySection.astro';
+import PullQuote from '../components/our-story/PullQuote.astro';
+import HeritageCraft from '../components/our-story/HeritageCraft.astro';
+import BentoGrid from '../components/our-story/BentoGrid.astro';
+import ShowroomCTA from '../components/our-story/ShowroomCTA.astro';
+
+import { getOurStory } from '../lib/strapi.js';
+
+const storyResponse = await getOurStory();
+const story = storyResponse?.data;
+---
+
+<BaseLayout
+  title={story?.seo?.metaTitle || 'Our Story | BlissHaven'}
+  description={story?.seo?.metaDescription || 'Our Story'}
+>
+  <Navbar active="our-story" />
+
+  <main class="pt-24">
+    {story?.hero && <StoryHero hero={story.hero} />}
+
+    {story?.chapterOne && <MaterialitySection chapterOne={story.chapterOne} />}
+
+    {story?.pullQuote && <PullQuote pullQuote={story.pullQuote} />}
+
+    <HeritageCraft
+      heritageTitle={story?.heritageTitle}
+      heritageContent={story?.heritageContent}
+      heritageImage={story?.heritageImage}
+      heritageImageAlt={story?.heritageImageAlt}
+    />
+
+    <BentoGrid bentoCards={story?.bentoCards || []} />
+
+    <ShowroomCTA
+      showroomEyebrow={story?.showroomEyebrow}
+      showroomTitle={story?.showroomTitle}
+      showroomDescription={story?.showroomDescription}
+      showroomPrimaryCta={story?.showroomPrimaryCta}
+      showroomSecondaryCta={story?.showroomSecondaryCta}
+    />
+  </main>
+
+  <Footer />
+</BaseLayout>

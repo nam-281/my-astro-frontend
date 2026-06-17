@@ -1,0 +1,15 @@
+---
+const { testimonial } = Astro.props;
+---
+
+<section class="py-section-gap-lg px-grid-margin-mobile md:px-grid-margin-desktop text-center max-w-site mx-auto reveal-up">
+  <span class="material-symbols-outlined text-taupe text-4xl mb-stack-lg">format_quote</span>
+
+  <blockquote class="font-display-xl text-headline-lg-mobile md:text-headline-lg italic text-tertiary mb-stack-lg leading-snug max-w-4xl mx-auto">
+    {testimonial?.quote || ''}
+  </blockquote>
+
+  <cite class="font-label-caps text-label-caps text-on-surface-variant not-italic tracking-[0.2em]">
+    {testimonial?.source || testimonial?.author || ''}
+  </cite>
+</section>

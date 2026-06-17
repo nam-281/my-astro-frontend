@@ -1,0 +1,45 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+import { splitLines } from '../../lib/text.js';
+
+const { heritageTitle, heritageContent, heritageImage, heritageImageAlt } = Astro.props;
+const imageUrl = getMediaUrl(heritageImage);
+const titleLines = splitLines(heritageTitle || '');
+---
+
+<section class="px-grid-margin-mobile md:px-grid-margin-desktop mb-section-gap-lg">
+  <div class="max-w-site mx-auto">
+    <div class="flex flex-col md:flex-row gap-gutter">
+      <div class="md:w-3/5 image-container overflow-hidden">
+        {
+          imageUrl && (
+            <img
+              class="w-full aspect-video object-cover image-reveal"
+              src={imageUrl}
+              alt={heritageImageAlt || heritageTitle || 'Heritage image'}
+            />
+          )
+        }
+      </div>
+
+      <div class="md:w-2/5 flex flex-col justify-center py-stack-lg">
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-tertiary mb-stack-lg">
+          {
+            titleLines.length > 0
+              ? titleLines.map((line, index) => (
+                  <>
+                    {line}
+                    {index < titleLines.length - 1 && <br />}
+                  </>
+                ))
+              : heritageTitle || ''
+          }
+        </h2>
+
+        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          {heritageContent || ''}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

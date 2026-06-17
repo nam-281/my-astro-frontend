@@ -1,0 +1,36 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+
+const { title, description, buttonLabel, image } = Astro.props;
+const imageUrl = getMediaUrl(image);
+---
+
+<section class="mt-section-gap-lg px-grid-margin-mobile md:px-grid-margin-desktop max-w-site mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-section-gap-md">
+  <div class="group md:col-span-2">
+    <div class="aspect-[16/7] bg-surface-container-low overflow-hidden relative mb-8">
+      {
+        imageUrl && (
+          <img
+            class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+            src={imageUrl}
+            alt={title || 'Featured banner'}
+          />
+        )
+      }
+
+      <div class="absolute inset-0 bg-charcoal/10 flex items-end p-12">
+        <div class="text-ivory max-w-lg">
+          <h3 class="font-display-xl text-headline-lg mb-4">{title || ''}</h3>
+          <p class="font-body-md text-body-md opacity-90 mb-6">{description || ''}</p>
+          {
+            buttonLabel && (
+              <button class="bg-ivory text-charcoal px-8 py-3 font-label-caps text-label-caps tracking-widest uppercase hover:bg-taupe transition-colors duration-300">
+                {buttonLabel}
+              </button>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

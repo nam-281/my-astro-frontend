@@ -1,0 +1,8 @@
+---
+import ProductCard from './ProductCard.astro';
+const { products = [] } = Astro.props;
+---
+
+<section class="px-grid-margin-mobile md:px-grid-margin-desktop max-w-site mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-gutter gap-y-section-gap-md">
+  {products.map((product) => <ProductCard product={product} />)}
+</section>

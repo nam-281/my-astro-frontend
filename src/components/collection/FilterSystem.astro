@@ -1,0 +1,91 @@
+---
+import { groupFilterOptions } from '../../lib/strapi.js';
+
+const { filterOptions = [], showingLabel } = Astro.props;
+const grouped = groupFilterOptions(filterOptions);
+---
+
+<section class="px-grid-margin-mobile md:px-grid-margin-desktop max-w-site mx-auto mb-12">
+  <div class="flex flex-wrap items-center justify-between border-b border-taupe/20 pb-6 gap-6">
+    <div class="flex flex-wrap gap-10">
+      <!-- Category -->
+      <div class="group relative">
+        <button class="flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-widest py-2">
+          Category <span class="material-symbols-outlined text-[14px]">expand_more</span>
+        </button>
+
+        <div class="absolute top-full left-0 bg-ivory shadow-xl min-w-[220px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10 p-6 flex flex-col gap-3">
+          <a class="text-body-md font-body-md hover:text-taupe transition-colors" href="/collection">
+            All Categories
+          </a>
+
+          {
+            grouped.category.map((item) => (
+              <a
+                class="text-body-md font-body-md hover:text-taupe transition-colors"
+                href={`/collection?category=${encodeURIComponent(item.value)}`}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Material -->
+      <div class="group relative">
+        <button class="flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-widest py-2">
+          Material <span class="material-symbols-outlined text-[14px]">expand_more</span>
+        </button>
+
+        <div class="absolute top-full left-0 bg-ivory shadow-xl min-w-[220px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10 p-6 flex flex-col gap-3">
+          <a class="text-body-md font-body-md hover:text-taupe transition-colors" href="/collection">
+            All Materials
+          </a>
+
+          {
+            grouped.material.map((item) => (
+              <a
+                class="text-body-md font-body-md hover:text-taupe transition-colors"
+                href={`/collection?material=${encodeURIComponent(item.value)}`}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Designer -->
+      <div class="group relative">
+        <button class="flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-widest py-2">
+          Designer <span class="material-symbols-outlined text-[14px]">expand_more</span>
+        </button>
+
+        <div class="absolute top-full left-0 bg-ivory shadow-xl min-w-[220px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10 p-6 flex flex-col gap-3">
+          <a class="text-body-md font-body-md hover:text-taupe transition-colors" href="/collection">
+            All Designers
+          </a>
+
+          {
+            grouped.designer.map((item) => (
+              <a
+                class="text-body-md font-body-md hover:text-taupe transition-colors"
+                href={`/collection?designer=${encodeURIComponent(item.value)}`}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 text-body-md font-body-md text-on-surface-variant italic">
+      <span>{showingLabel || `Showing 0 Artifacts`}</span>
+      <a href="/collection" class="not-italic underline hover:text-tertiary transition-colors">
+        Reset
+      </a>
+    </div>
+  </div>
+</section>

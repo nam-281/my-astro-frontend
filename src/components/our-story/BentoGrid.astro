@@ -1,0 +1,66 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+
+const { bentoCards = [] } = Astro.props;
+
+const [card1, card2, card3, card4, card5] = bentoCards;
+---
+
+<section class="mb-section-gap-lg px-grid-margin-mobile md:px-grid-margin-desktop">
+  <div class="max-w-site mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter h-auto md:h-[600px]">
+    <div class="md:col-span-1 h-full flex flex-col gap-gutter">
+      <div class="flex-1 bg-taupe/10 p-stack-lg flex flex-col justify-end">
+        <span class="font-label-caps text-label-caps text-tertiary mb-2">{card1?.indexLabel || ''}</span>
+        <p class="font-body-md text-sm text-on-surface-variant italic">{card1?.description || ''}</p>
+      </div>
+
+      <div class="flex-1 overflow-hidden image-container">
+        {
+          card2 && getMediaUrl(card2.image) && (
+            <img
+              class="w-full h-full object-cover image-reveal"
+              src={getMediaUrl(card2.image)}
+              alt={card2?.imageAlt || card2?.title || ''}
+            />
+          )
+        }
+      </div>
+    </div>
+
+    <div class="md:col-span-2 overflow-hidden image-container relative">
+      {
+        card3 && getMediaUrl(card3.image) && (
+          <img
+            class="w-full h-full object-cover image-reveal"
+            src={getMediaUrl(card3.image)}
+            alt={card3?.imageAlt || card3?.title || ''}
+          />
+        )
+      }
+
+      <div class="absolute bottom-10 left-10 text-ivory">
+        <h3 class="font-display-xl text-headline-lg">{card3?.title || ''}</h3>
+      </div>
+    </div>
+
+    <div class="md:col-span-1 flex flex-col gap-gutter">
+      <div class="flex-[2] overflow-hidden image-container">
+        {
+          card4 && getMediaUrl(card4.image) && (
+            <img
+              class="w-full h-full object-cover image-reveal"
+              src={getMediaUrl(card4.image)}
+              alt={card4?.imageAlt || card4?.title || ''}
+            />
+          )
+        }
+      </div>
+
+      <div class="flex-1 border border-outline-variant/30 flex items-center justify-center p-stack-lg">
+        <p class="font-body-md text-center text-on-surface-variant">
+          {card5?.description || card5?.title || ''}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

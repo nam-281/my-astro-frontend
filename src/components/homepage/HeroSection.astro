@@ -1,0 +1,70 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+import { splitLines } from '../../lib/text.js';
+
+const { hero } = Astro.props;
+
+const bgImage = getMediaUrl(hero?.backgroundImage);
+const titleLines = splitLines(hero?.title || '');
+---
+
+<section class="relative h-[100vh] w-full overflow-hidden">
+  {
+    bgImage ? (
+      <img
+        alt={hero?.title || 'Premium interior living space'}
+        class="absolute inset-0 w-full h-full object-cover"
+        src={bgImage}
+      />
+    ) : (
+      <div class="absolute inset-0 bg-surface-container"></div>
+    )
+  }
+
+  <div class="absolute inset-0 hero-gradient"></div>
+
+  <div class="absolute inset-0 flex flex-col justify-end px-grid-margin-mobile md:px-grid-margin-desktop pb-section-gap-md max-w-site mx-auto left-0 right-0">
+    <div class="max-w-4xl reveal-up active">
+      <span class="font-label-caps text-label-caps text-ivory/80 mb-stack-sm block">
+        {hero?.eyebrow || ''}
+      </span>
+
+      <h1 class="font-display-xl text-display-xl-mobile md:text-display-xl text-ivory mb-stack-lg leading-tight">
+        {
+          titleLines.length > 0
+            ? titleLines.map((line, index) => (
+                <>
+                  {line}
+                  {index < titleLines.length - 1 && <br />}
+                </>
+              ))
+            : hero?.title || 'Harmonizing Modernity & Warmth'
+        }
+      </h1>
+
+      <div class="flex flex-col md:flex-row md:items-center gap-stack-md md:gap-stack-lg">
+        {
+          hero?.primaryCta?.label && (
+            <a
+              href={hero?.primaryCta?.href || '#'}
+              class="inline-block bg-ivory text-tertiary px-stack-lg py-4 font-label-caps text-label-caps tracking-widest hover:bg-taupe transition-colors duration-500"
+            >
+              {hero.primaryCta.label}
+            </a>
+          )
+        }
+
+        {
+          hero?.secondaryCta?.label && (
+            <a
+              class="font-display-xl italic text-headline-md text-ivory border-b border-ivory/30 pb-1 hover:border-ivory transition-all duration-500 w-fit"
+              href={hero?.secondaryCta?.href || '#'}
+            >
+              {hero.secondaryCta.label}
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

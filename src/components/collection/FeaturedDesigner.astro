@@ -1,0 +1,53 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+
+const { featuredDesigner } = Astro.props;
+const portraitImage = getMediaUrl(featuredDesigner?.portraitImage);
+const detailImage = getMediaUrl(featuredDesigner?.detailImage);
+---
+
+<section class="mt-section-gap-lg bg-surface-container-low py-24 md:py-32">
+  <div class="px-grid-margin-mobile md:px-grid-margin-desktop max-w-site mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 order-2 lg:order-1">
+        <span class="font-label-caps text-label-caps uppercase text-on-surface-variant block mb-6">
+          {featuredDesigner?.eyebrow || ''}
+        </span>
+
+        <h2 class="font-display-xl text-headline-lg md:text-display-xl mb-8">
+          {featuredDesigner?.title || ''}
+        </h2>
+
+        <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed">
+          {featuredDesigner?.content || ''}
+        </p>
+
+        {
+          featuredDesigner?.linkText && (
+            <a
+              class="inline-flex items-center gap-4 font-body-md text-body-md font-semibold hover:gap-6 transition-all duration-300"
+              href={featuredDesigner?.linkHref || '#'}
+            >
+              {featuredDesigner.linkText}
+              <span class="material-symbols-outlined">trending_flat</span>
+            </a>
+          )
+        }
+      </div>
+
+      <div class="lg:col-span-7 order-1 lg:order-2 grid grid-cols-2 gap-4">
+        <div class="aspect-[3/4] overflow-hidden">
+          {portraitImage && (
+            <img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000" src={portraitImage} alt={featuredDesigner?.title || ''} />
+          )}
+        </div>
+
+        <div class="aspect-[3/4] overflow-hidden mt-12">
+          {detailImage && (
+            <img class="w-full h-full object-cover" src={detailImage} alt={featuredDesigner?.title || ''} />
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

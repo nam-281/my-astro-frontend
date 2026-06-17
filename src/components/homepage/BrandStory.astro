@@ -1,0 +1,44 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+
+const { brandStory } = Astro.props;
+const imageUrl = getMediaUrl(brandStory?.image);
+---
+
+<section class="py-section-gap-lg px-grid-margin-mobile md:px-grid-margin-desktop max-w-site mx-auto overflow-hidden">
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+    <div class="md:col-span-5 reveal-up">
+      <h2 class="font-display-xl text-headline-lg-mobile md:text-headline-lg text-tertiary mb-stack-lg italic">
+        {brandStory?.title || 'The Art of Living'}
+      </h2>
+
+      <p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg leading-relaxed">
+        {brandStory?.content || ''}
+      </p>
+
+      {
+        brandStory?.linkText && (
+          <a
+            class="font-label-caps text-label-caps text-tertiary border-b border-tertiary pb-2 hover:opacity-60 transition-opacity duration-300"
+            href={brandStory?.linkHref || '#'}
+          >
+            {brandStory.linkText}
+          </a>
+        )
+      }
+    </div>
+
+    <div class="md:col-start-7 md:col-span-6 relative aspect-[4/5] bg-surface-container reveal-up">
+      {
+        imageUrl && (
+          <img
+            class="w-full h-full object-cover"
+            src={imageUrl}
+            alt={brandStory?.imageAlt || brandStory?.title || 'Brand story image'}
+          />
+        )
+      }
+      <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-taupe/20 -z-10"></div>
+    </div>
+  </div>
+</section>

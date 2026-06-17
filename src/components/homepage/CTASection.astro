@@ -1,0 +1,26 @@
+---
+const { ctaTitle, ctaDescription, ctaSection } = Astro.props;
+---
+
+<section class="bg-charcoal text-ivory py-section-gap-lg px-grid-margin-mobile md:px-grid-margin-desktop text-center overflow-hidden">
+  <div class="max-w-4xl mx-auto reveal-up">
+    <h2 class="font-display-xl text-display-xl-mobile md:text-headline-lg mb-stack-lg italic">
+      {ctaTitle || 'Design Your Sanctuary'}
+    </h2>
+
+    <p class="font-body-lg text-body-lg text-ivory/70 mb-section-gap-md max-w-2xl mx-auto">
+      {ctaDescription || ''}
+    </p>
+
+    {
+      ctaSection?.label && (
+        <a
+          href={ctaSection?.href || '#'}
+          class="inline-block bg-ivory text-tertiary px-12 py-5 font-label-caps text-label-caps tracking-[0.3em] hover:bg-taupe transition-colors duration-500"
+        >
+          {ctaSection.label}
+        </a>
+      )
+    }
+  </div>
+</section>

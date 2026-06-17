@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/common/Navbar.astro';
+import Footer from '../components/common/Footer.astro';
+
+import CollectionHero from '../components/collection/CollectionHero.astro';
+import FilterSystem from '../components/collection/FilterSystem.astro';
+import ProductGrid from '../components/collection/ProductGrid.astro';
+import FeaturedDesigner from '../components/collection/FeaturedDesigner.astro';
+import FeaturedBanner from '../components/collection/FeaturedBanner.astro';
+import SecondaryFeatureGrid from '../components/collection/SecondaryFeatureGrid.astro';
+import NewsletterForm from '../components/collection/NewsletterForm.astro';
+
+import { getCollectionPage, getProducts } from '../lib/strapi.js';
+
+const collectionPageResponse = await getCollectionPage();
+const collectionPage = collectionPageResponse?.data;
+
+const url = new URL(Astro.request.url);
+const category = url.searchParams.get('category');
+const material = url.searchParams.get('material');
+const designer = url.searchParams.get('designer');
+
+const baseFilters = [];
+
+if (category) baseFilters.push(`filters[category][$eq]=${encodeURIComponent(category)}`);
+if (material) baseFilters.push(`filters[material][$containsi]=${encodeURIComponent(material)}`);
+if (designer) baseFilters.push(`filters[designer][$containsi]=${encodeURIComponent(designer)}`);
+
+// Regular products: chỉ lấy sản phẩm không featured
+const regularFilterQuery = [
+  ...baseFilters,
+  `filters[isFeatured][$eq]=false`,
+].join('&');
+
+const regularProductsResponse = await getProducts(regularFilterQuery);
+const regularProducts = regularProductsResponse?.data || [];
+
+// Featured products: chỉ lấy sản phẩm featured
+const featuredFilterQuery = `filters[isFeatured][$eq]=true`;
+const featuredProductsResponse = await getProducts(featuredFilterQuery);
+const featuredProducts = featuredProductsResponse?.data || [];
+---
+
+<BaseLayout
+  title={collectionPage?.seo?.metaTitle || 'Collection | BlissHaven'}
+  description={collectionPage?.seo?.metaDescription || 'Collection'}
+>
+  <Navbar active="collection" />
+
+  <main class="pt-32">
+    <CollectionHero hero={collectionPage?.hero} />
+
+    <FilterSystem
+      filterOptions={collectionPage?.filterOptions || []}
+      showingLabel={`Showing ${regularProducts.length} Artifacts`}
+    />
+
+    <ProductGrid products={regularProducts} />
+
+    {collectionPage?.featuredDesigner && (
+      <FeaturedDesigner featuredDesigner={collectionPage.featuredDesigner} />
+    )}
+
+    <FeaturedBanner
+      title={collectionPage?.featuredBannerTitle}
+      description={collectionPage?.featuredBannerDescription}
+      buttonLabel={collectionPage?.featuredBannerButtonLabel}
+      image={collectionPage?.featuredBannerImage}
+    />
+
+    <SecondaryFeatureGrid products={featuredProducts} />
+
+    <NewsletterForm newsletter={collectionPage?.newsletter} />
+  </main>
+
+  <Footer />
+</BaseLayout>

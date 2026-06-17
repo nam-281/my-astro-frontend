@@ -1,0 +1,61 @@
+---
+import { getMediaUrl } from '../../lib/strapi.js';
+
+const { chapterOne } = Astro.props;
+const imageOne = getMediaUrl(chapterOne?.imageOne);
+const imageTwo = getMediaUrl(chapterOne?.imageTwo);
+---
+
+<section class="bg-surface-container-low py-section-gap-lg overflow-hidden">
+  <div class="max-w-site mx-auto px-grid-margin-mobile md:px-grid-margin-desktop">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-start-2 md:col-span-4 self-center order-2 md:order-1">
+        <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-tertiary mb-stack-lg">
+          {chapterOne?.title || ''}
+        </h2>
+
+        <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg leading-relaxed">
+          {chapterOne?.content || ''}
+        </p>
+
+        {
+          chapterOne?.linkText && (
+            <a
+              class="flex items-center gap-4 group cursor-pointer border-b border-tertiary w-fit pb-1 transition-all duration-300 hover:gap-6"
+              href={chapterOne?.linkHref || '#'}
+            >
+              <span class="font-label-caps text-label-caps uppercase text-tertiary">
+                {chapterOne.linkText}
+              </span>
+              <span class="material-symbols-outlined text-sm">east</span>
+            </a>
+          )
+        }
+      </div>
+
+      <div class="md:col-start-7 md:col-span-5 order-1 md:order-2 mb-stack-lg md:mb-0">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="aspect-[1/1] overflow-hidden image-container">
+            {imageOne && (
+              <img
+                class="w-full h-full object-cover image-reveal"
+                src={imageOne}
+                alt={chapterOne?.imageOneAlt || 'Material image one'}
+              />
+            )}
+          </div>
+
+          <div class="aspect-[1/1] overflow-hidden image-container self-end -mb-12">
+            {imageTwo && (
+              <img
+                class="w-full h-full object-cover image-reveal"
+                src={imageTwo}
+                alt={chapterOne?.imageTwoAlt || 'Material image two'}
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

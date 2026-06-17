@@ -1,0 +1,15 @@
+---
+const { pullQuote } = Astro.props;
+---
+
+<section class="py-section-gap-lg px-grid-margin-mobile md:px-grid-margin-desktop text-center">
+  <div class="max-w-4xl mx-auto">
+    <blockquote class="font-display-xl text-headline-lg-mobile md:text-headline-lg italic text-tertiary leading-tight">
+      {pullQuote?.quote || ''}
+    </blockquote>
+
+    <cite class="mt-stack-lg block font-label-caps text-label-caps uppercase text-on-surface-variant tracking-widest not-italic">
+      {pullQuote?.author || pullQuote?.source || ''}
+    </cite>
+  </div>
+</section>
