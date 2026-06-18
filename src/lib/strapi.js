@@ -1,4 +1,4 @@
-const STRAPI_URL = 'http://localhost:1337';
+const STRAPI_URL = import.meta.env.STRAPI_URL || 'http://localhost:1337';
 const STRAPI_API = `${STRAPI_URL}/api`;
 
 async function fetchStrapi(endpoint, options = {}) {
