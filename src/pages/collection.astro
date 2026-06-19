@@ -13,6 +13,9 @@ import NewsletterForm from '../components/collection/NewsletterForm.astro';
 
 import { getCollectionPage, getProducts } from '../lib/strapi.js';
 
+// Kích hoạt render động (SSR)
+export const prerender = false;
+
 const collectionPageResponse = await getCollectionPage();
 const collectionPage = collectionPageResponse?.data;
 
@@ -23,7 +26,8 @@ const designer = url.searchParams.get('designer');
 
 const baseFilters = [];
 
-if (category) baseFilters.push(`filters[category][$eq]=${encodeURIComponent(category)}`);
+// ĐÃ SỬA: Thay [$iEq] bằng [$eqi] chuẩn của Strapi
+if (category) baseFilters.push(`filters[category][$eqi]=${encodeURIComponent(category)}`);
 if (material) baseFilters.push(`filters[material][$containsi]=${encodeURIComponent(material)}`);
 if (designer) baseFilters.push(`filters[designer][$containsi]=${encodeURIComponent(designer)}`);
 
